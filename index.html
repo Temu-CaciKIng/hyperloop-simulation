@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Hyperloop Toronto-Montreal simulator</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="container">
+  <h1>Hyperloop: Toronto to Montreal</h1>
+      <p><strong>Instructions:</strong> Adjust the sliders to see how physics limits the Hyperloop. Try dropping the Tube Pressure to 100 Pa (vacuum) to bypass the Kantrowitz Limit. Then, try increasing the Acceleration to see how G-forces affect human comfort.</p>
+    <p>Adjust the variables to see how air resistance and human biology limit the physics of the tube.</p>
+
+    <div class="slider-container">
+        <label>Distance (km): <span id="distVal">540</span></label>
+        <input type="range" id="distance" min="100" max="800" value="540" oninput="updateSim()">
+    </div>
+
+    <div class="slider-container">
+        <label>Top Speed (km/h): <span id="speedVal">1200</span></label>
+        <input type="range" id="speed" min="100" max="1200" value="1200" oninput="updateSim()">
+    </div>
+
+    <div class="slider-container">
+        <label>Acceleration (m/s²): <span id="accelVal">0.8</span></label>
+        <input type="range" id="accel" min="0.5" max="3.0" step="0.1" value="0.8" oninput="updateSim()">
+    </div>
+
+    <div class="slider-container">
+        <label>Tube Pressure (Pa): <span id="pressureVal">100</span></label>
+        <input type="range" id="pressure" min="100" max="101325" value="100" oninput="updateSim()">
+    </div>
+
+    <div class="results">
+        <h3>Simulation Results:</h3>
+        <p>Travel Time: <span id="timeResult">--</span> minutes</p>
+        <p>Peak G-Force: <span id="gResult">--</span> G</p>
+        <p>Energy Used: <span id="energyResult">--</span> kWh</p>
+        <p id="warning"></p>
+    </div>
+
+  <div class="telemetry">
+        <p>Current Speed: <span id="liveSpeed">0</span> km/h</p>
+            <p>Sim Time: <span id="liveTime">0</span> min</p>
+        <p>Distance Left: <span id="liveDist">0</span> km</p>
+    </div>
+  
+    <div class="track">
+        <div class="pod" id="pod"></div>
+    </div>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
